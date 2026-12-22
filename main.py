@@ -1,13 +1,27 @@
+
 import pygame
 
 pygame.init()
 
-ekran = pygame.display.set_mode((800, 600))
+# Ekran ayarları
+cell_width = 32
+cell_height = 32
+
+size_w = 20
+size_h = 22
+
+WIDTH = cell_width * size_w
+HEIGHT = cell_height * size_h
+
+FPS = 30
+
+ekran = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Muhrush")
 
 font = pygame.font.SysFont(None, 70)
 yazi = font.render("Deneme", True, (255, 255, 255))
 
+saat = pygame.time.Clock()
 calisiyor = True
 
 while calisiyor:
@@ -16,63 +30,13 @@ while calisiyor:
             calisiyor = False
 
     ekran.fill((0, 0, 0))
-    ekran.blit(yazi, (340, 270))
+
+    yazi_rect = yazi.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+    ekran.blit(yazi, yazi_rect)
 
     pygame.display.update()
+    saat.tick(FPS)
 
 pygame.quit()
 
-gorseller = {
-    1: {
-        "resim": Actor("çimen"),
-        "buyukluk": 1.0
-    },
-
-    2: {
-        "resim": Actor("ağaç"),
-        "buyukluk": 1.0
-    },
-
-    3: {
-        "resim": Actor("Kaya"),
-        "buyukluk": 0.8
-    },
-
-    4: {
-        "resim": Actor("altın"),
-        "buyukluk": 1.0
-    },
-
-    5: {
-        "resim": Actor("kömür"),
-        "buyukluk": 1.0
-    }
-}
-size_w = 20
-size_h = 22
-FPS = 30
-WIDTH = cell.width * size_w
-HEIGHT = cell.height * size_h
-my_map = [[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
-          [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
-          [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
-          [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
           
